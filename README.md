@@ -1,4 +1,28 @@
-# 直播切片剪辑 Skill
+# 直播切片剪辑｜把直播录屏剪成带货短片
+
+从直播回放找购买理由、高光和完整原话，按时间码做套切、组合切与成片复核。
+
+[郑镇涛 AI 电商技能库](https://zhengzhentao86.github.io/ai-ecommerce-skills/) · [在线示例](https://zhengzhentao86.github.io/ai-ecommerce-skills/live-stream-clip-editor.html) · [English](README_EN.md) · [下载技能包](https://github.com/zhengzhentao86/live-stream-clip-editor/releases/latest/download/live-stream-clip-editor.zip)
+
+## 这样开始
+
+有权剪辑的直播录屏或时间码。执行剪辑需要 FFmpeg，自动转写另需可用模型。
+
+> 从两小时直播里挑出三段能独立听懂的卖点讲解，先给我剪辑清单。
+
+**教学示例**　每段标出原始起止时间、保留理由和限制条件。价格前提和优惠期限与主张一起保留，确认选段后再导出。
+
+```bash
+npx skills add zhengzhentao86/live-stream-clip-editor --skill live-stream-clip-editor
+```
+
+[安装说明](docs/INSTALLATION.md) · [案例](docs/EXAMPLES.md) · [常见问题](docs/FAQ.md) · [场景选择](docs/USE-CASES.md)
+
+相关技能　[微信视频号下载](https://github.com/zhengzhentao86/download-wechat-channels) · [硅基新电商播客剪辑](https://github.com/zhengzhentao86/silicon-ecommerce-podcast-edit)
+
+**许可**　MIT，详见仓库许可文件。
+
+---
 
 把直播录屏整理成可解释、可审核、可复盘的短视频切片。适合从一场直播里找高光、金句和卖点，先做套切、再做组合切，生成剪映可接手的成片和回流台账。不自动发布，也不承诺爆量。
 
@@ -32,7 +56,7 @@ macOS 可用 `brew install ffmpeg`；Windows 与 Linux 请按系统方式安装 
 npx skills add zhengzhentao86/live-stream-clip-editor
 ```
 
-安装完成后会在首次使用时看到开源提示。也可以立刻手动显示一次：
+需要作者信息时，可查看安装说明。也可以立刻手动显示一次：
 
 ```bash
 python3 ~/.codex/skills/live-stream-clip-editor/scripts/show_install_notice.py
@@ -89,10 +113,6 @@ Windows 可将 `~/.codex/skills/` 换成 `%USERPROFILE%\.codex\skills\`。
 如果只有录屏、没有字幕，Skill 会先检查 ASR。环境未就绪时，它会展示安装位置、依赖、模型、预计磁盘和网络来源，并等待你明确同意后再安装。不想安装也可以直接提供 SRT、VTT 或带时间戳的 JSON。
 
 默认先做套切候选，不会自动渲染或发布。只有你或业务负责人确认具体片段后，才会用 FFmpeg 生成成片。
-
-## 开源提示何时出现
-
-安装完成后会立即显示一次开源提示。之后每次启动本 Skill，都会先运行 `scripts/show_usage_notice.py`，把使用次数记在 `~/.codex/runtimes/live-stream-clip-editor/usage.json`。首次使用，以及每满 10 次（第 10、20、30… 次）使用时，会再次显示同一段提示。
 
 ## 项目结构
 
